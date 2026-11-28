@@ -50,7 +50,7 @@
         </div>
     </div>
     <div class="forum-add">
-        <a asp-controller="Forum" asp-action="Create" asp-route-forumId="@Model.Id" class="btn btn-forum">
+        <a asp-controller="ForumThread" asp-action="Create" asp-route-forumId="@Model.Id" class="btn btn-forum">
             <i class="bi bi-plus-circle-fill me-2"></i>New Thread
         </a>
     </div>
@@ -67,9 +67,8 @@
         {
             @foreach (var thread in Model.Threads)
             {
-                <!--tu bedzie kontroler forum przekierowujacy na widok thread -->
                 <div class="thread-box">
-                    <a href="#" class="thread-row d-flex justify-content-between align-items-center">
+                    <a asp-controller="ForumThread" asp-action="Details" asp-route-id="@thread.Id" class="thread-row d-flex justify-content-between align-items-center">
                         <div>
                             <div class="fw-bold">@thread.Title</div>
                             <div class="thread-author"><i class="bi bi-person-fill"></i>: @thread.AuthorName</div>
