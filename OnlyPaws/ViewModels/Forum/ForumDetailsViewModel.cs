@@ -10,4 +10,7 @@ public class ForumDetailsViewModel
     public bool AllowGuestWrite { get; set; }
     
     public List<ForumThreadListViewModel> Threads { get; set; }
+    
+    public int ForumPostsCount { get; set; }
+    public int UsersCount { get; set; }
 }

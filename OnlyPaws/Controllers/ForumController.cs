@@ -93,6 +93,13 @@ public class ForumController : Controller
                 CategoryName =  fd.Category.Name,
                 AllowGuestWrite = fd.AllowGuestWrite,
                 AllowGuestRead = fd.AllowGuestRead,
+                UsersCount = fd.Threads
+                    .SelectMany(th => th.Posts)
+                    .Where(p => p.AuthorId != null)
+                    .Select(p => p.AuthorId)
+                    .Distinct()
+                    .Count(),
+                ForumPostsCount = fd.Threads.SelectMany(th=>th.Posts).Count(),
                 Threads = fd.Threads.Select(
                     th => new ForumThreadListViewModel
                     {
