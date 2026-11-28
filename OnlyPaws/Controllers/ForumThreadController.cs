@@ -127,6 +127,7 @@ public class ForumThreadController : Controller
                 ForumId = td.ForumId,
                 ForumName = td.Forum.Name,
                 AuthorName = td.Author != null ? td.Author.UserName : (td.GuestName ?? "Guest"),
+                CreatedAt = td.CreatedAt,
                 CanReply = isAuthenticated || td.Forum.AllowGuestWrite,
                 AllowGuestRead = td.Forum.AllowGuestRead,
                 Posts = td.Posts.Where(p => p.ThreadId == td.Id)
