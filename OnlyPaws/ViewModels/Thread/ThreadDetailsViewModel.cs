@@ -7,7 +7,9 @@ public class ThreadDetailsViewModel
     public bool IsPinned { get; set; }
     public int ViewsCount { get; set; }
     public int RepliesCount { get; set; }
-    
+
+    public string AuthorName { get; set; } = string.Empty;
+
     public Guid ForumId {get; set;} 
     public string ForumName { get; set; } = string.Empty;
 
