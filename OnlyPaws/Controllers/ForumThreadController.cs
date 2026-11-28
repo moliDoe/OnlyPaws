@@ -88,6 +88,7 @@ public class ForumThreadController : Controller
             AuthorId = authorId,
             GuestName = guestName,
             CreatedAt = createdDate,
+            RepliesCount = 1,
             IsPinned = model.IsPinned && User.IsInRole("Admin"),
             Posts =
             {
@@ -123,7 +124,7 @@ public class ForumThreadController : Controller
                 Title = td.Title,
                 IsPinned = td.IsPinned,
                 ViewsCount = td.ViewsCount,
-                RepliesCount = td.RepliesCount,
+                RepliesCount = td.Posts.Count(),
                 ForumId = td.ForumId,
                 ForumName = td.Forum.Name,
                 AuthorName = td.Author != null ? td.Author.UserName : (td.GuestName ?? "Guest"),
