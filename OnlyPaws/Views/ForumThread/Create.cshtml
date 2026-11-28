@@ -28,11 +28,13 @@
         <div class="mb-3">
             <label asp-for="Title" class="form-label">Thread title</label>
             <input asp-for="Title" id="threadTitle" type="text" class="form-control forum-input" placeholder="What is your thread about?"/>
+            <span asp-validation-for="Title" class="text-danger small"></span>
         </div>
 
         <div class="mb-4">
             <label asp-for="Content" class="form-label">Message</label>
             <textarea asp-for="Content" id="threadContent" class="form-control forum-input" rows="6" placeholder="Write the opening post here..."></textarea>
+            <span asp-validation-for="Content" class="text-danger small"></span>
         </div>
 
         @if (User.IsInRole("Admin"))
